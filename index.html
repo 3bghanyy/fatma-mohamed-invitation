@@ -9,7 +9,7 @@
 :root { --letter-display: Georgia; color: #2b241d; background: #faf8f3; font: 15px/1.6 system-ui, sans-serif; }
 body { background: #faf8f3; }
 [hidden] { display: none !important; }
-main { padding: 24px 18px; }
+main { padding: 0; }
 .letter-title,.letter-group-heading { font: 400 28px/1.1 var(--letter-display),serif; margin: 0; text-wrap: balance; }
 .letter-fact,.letter-intro,.letter-figure { margin: 0; }
 .letter-group { display: grid; }
@@ -22,6 +22,7 @@ html, body { margin: 0; min-height: 100%; }
 body { background: var(#fff); }
 .fm-invite {
     --fm-gold: #88672c;
+    width: calc(100% - 36px); margin: 24px auto;
     --fm-soft-gold: #b69a5d;
     --fm-line: #e5d6b6;
     --fm-pale: #fbf8f0;
@@ -79,25 +80,30 @@ body { background: var(#fff); }
 .fm-count-cell dt { font-size: 11px; }
 .fm-envelope-cover {
     --fm-gold: #88672c;
-    width: 100%; max-width: 790px; box-sizing: border-box; margin: 0 auto; text-align: center;
-    padding: clamp(41px, 10vw, 90px) clamp(8px, 3vw, 24px) clamp(39px, 10vw, 81px);
-    background: #fff; border: 1px solid #e5d6b6; overflow: hidden;
+    width: 100%; max-width: none; box-sizing: border-box; margin: 0 auto; text-align: center;
+    position: relative; display: grid; align-content: space-evenly; justify-items: center;
+    gap: clamp(14px, 3vh, 30px);
+    min-height: 100vh; min-height: 100dvh;
+    padding: clamp(26px, 5.5vh, 60px) clamp(14px, 3.4vw, 26px);
+    background: #fff; border: 0; overflow: hidden;
 }
-.fm-envelope-cover > .fm-eyebrow { margin-bottom: clamp(28px, 7vw, 44px); }
+.fm-envelope-cover::before { content: ''; position: absolute; inset: 6px; border: 1px solid #e5d6b6; pointer-events: none; }
+.fm-envelope-cover > .fm-eyebrow { margin: 0; position: relative; }
 .fm-envelope {
-    max-width: 440px; width: 100%; aspect-ratio: 11 / 7; position: relative; margin: 0 auto;
+    max-width: 520px; width: min(100%, 520px, calc((100vh - 250px) * 4 / 3));
+    aspect-ratio: 4 / 3; position: relative; margin: 0 auto;
     isolation: isolate; perspective: 1100px; border: 1px solid #ba9e61; box-sizing: border-box;
-    background: #f4e6cb; box-shadow: 0 12px 30px #9b74342a;
+    background: #f4e6cb; box-shadow: 0 18px 40px #9b74342e;
 }
 .fm-pocket, .fm-flap { display: block; position: absolute; inset: 0; width: 100%; pointer-events: none; }
 .fm-pocket { z-index: 2; height: 100%; }
-.fm-flap { z-index: 3; height: 61%; transform-origin: 50% 0; }
+.fm-flap { z-index: 3; height: 60.7%; transform-origin: 50% 0; }
 .fm-letter { z-index: 1; position: absolute; inset: 6% 8% 4%; border: 1px solid #d3b879; box-shadow: 0 3px 10px #543d121b; background: #fff; display: grid; place-items: start center; padding-top: 8%; }
-.fm-open-control { position: absolute; z-index: 4; top: 55%; left: 50%; transform: translate(-50%, -50%); }
-.fm-open-control button { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; min-width: 88px; border: 1px solid #9c7636; border-radius: 70px; background: #805e26; color: #fff; font-weight: 600; box-shadow: 0 0 0 3px #fbf5e8, 0 4px 10px #74531c44; }
+.fm-open-control { position: absolute; z-index: 4; top: 50%; left: 50%; transform: translate(-50%, -50%); }
+.fm-open-control button { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; min-width: 100px; padding: 0 22px; border: 1px solid #9c7636; border-radius: 70px; background: #805e26; color: #fff; font-size: 17px; font-weight: 600; letter-spacing: .01em; box-shadow: 0 0 0 4px #fbf5e8, 0 6px 14px #74531c44; }
 .fm-open-control button:hover { background: #654817; }
 .fm-open-control button:focus-visible { outline-offset: 6px; }
-.fm-envelope-caption { margin: 25px 0 0; color: #88672c; font: 400 clamp(20px, 5vw, 30px)/1.3 var(--letter-display), Georgia, serif; }
+.fm-envelope-caption { margin: 0; position: relative; color: #88672c; font: 400 clamp(21px, 5.2vw, 31px)/1.3 var(--letter-display), Georgia, serif; }
 .fm-envelope-opening .fm-flap { animation: fm-flap-up 460ms ease-in-out forwards; }
 .fm-envelope-opening .fm-letter { animation: fm-letter-out 460ms 330ms cubic-bezier(.21,.65,.38,1) forwards; }
 .fm-envelope-opening .fm-open-control { animation: fm-seal-off 200ms ease-out forwards; pointer-events: none; }
@@ -113,19 +119,25 @@ body { background: var(#fff); }
 @keyframes fm-envelope-out { to { opacity: 0; } }
 @keyframes fm-inside-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 @media (prefers-reduced-motion: reduce) { .fm-envelope-opening, .fm-envelope-opening .fm-flap, .fm-envelope-opening .fm-letter, .fm-envelope-opening .fm-open-control, .fm-inside { animation: none; } }
+@media (min-width: 820px) {
+    main { padding: 24px 18px; }
+    .fm-invite { width: 100%; margin: 0 auto; }
+    .fm-envelope-cover { max-width: 790px; min-height: calc(100vh - 48px); border: 1px solid #e5d6b6; }
+}
+
 </style>
 <noscript><style>#closed{display:none!important} #inside{display:block!important} .fm-countdown{display:none!important}</style></noscript>
 </head>
 <body><main>
 <section id="closed" class="fm-envelope-cover" aria-label="Closed wedding invitation">
 <p class="fm-eyebrow">A wedding invitation</p>
-<div class="fm-envelope"><div class="fm-letter" aria-hidden="true"><div aria-hidden="true" class="fm-seal"><span>F</span><svg viewBox="0 0 10 10" width="9" height="9" fill="currentColor"><path d="M5 0 10 5 5 10 0 5Z"/></svg><span>M</span></div></div><svg class="fm-pocket" aria-hidden="true" viewBox="0 0 440 280" preserveAspectRatio="none" fill="none">
-                <path d="M1 1 220 133 439 1V279H1Z" fill="#fcfaf4"/>
-                <path d="M1 279 179 169Q220 143 261 169L439 279Z" fill="#fff"/>
-                <path d="M1 279 179 169Q220 143 261 169L439 279M1 1 200 144M439 1 240 144" stroke="#ba9e61" stroke-width="1.15" vector-effect="non-scaling-stroke"/>
-            </svg><svg class="fm-flap" aria-hidden="true" viewBox="0 0 440 170" preserveAspectRatio="none" fill="none">
-                <path d="M1 1H439L236 158Q220 171 204 158Z" fill="#f6edda" stroke="#ba9e61" stroke-width="1.15" vector-effect="non-scaling-stroke"/>
-                <path d="M26 10H414L232 149Q220 159 208 149Z" stroke="#deca9f" stroke-width="1" vector-effect="non-scaling-stroke"/>
+<div class="fm-envelope"><div class="fm-letter" aria-hidden="true"><div aria-hidden="true" class="fm-seal"><span>F</span><svg viewBox="0 0 10 10" width="9" height="9" fill="currentColor"><path d="M5 0 10 5 5 10 0 5Z"/></svg><span>M</span></div></div><svg class="fm-pocket" aria-hidden="true" viewBox="0 0 440 330" preserveAspectRatio="none" fill="none">
+                <path d="M1 1 220 156.75 439 1V329H1Z" fill="#fcfaf4"/>
+                <path d="M1 329 179 199.18Q220 168.54 261 199.18L439 329Z" fill="#fff"/>
+                <path d="M1 329 179 199.18Q220 168.54 261 199.18M1 1 200 169.71M439 1 240 169.71" stroke="#ba9e61" stroke-width="1.15" vector-effect="non-scaling-stroke"/>
+            </svg><svg class="fm-flap" aria-hidden="true" viewBox="0 0 440 200.31" preserveAspectRatio="none" fill="none">
+                <path d="M1 1H439L236 186.17Q220 201.49 204 186.17Z" fill="#f6edda" stroke="#ba9e61" stroke-width="1.15" vector-effect="non-scaling-stroke"/>
+                <path d="M26 11.78H414L232 175.57Q220 187.35 208 175.57Z" stroke="#deca9f" stroke-width="1" vector-effect="non-scaling-stroke"/>
             </svg><div class="fm-open-control"><button type="button" id="open">Open</button></div></div>
 <p class="fm-envelope-caption">You’re invited</p>
 </section>
