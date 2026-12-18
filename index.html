@@ -70,6 +70,36 @@ body { background: var(#fff); }
 .fm-map a:hover { border-color: var(--fm-soft-gold); }
 .fm-footer { margin: 25px auto 22px; padding: 0 18px; }
 .fm-footer .letter-closing { width: 100%; max-width: none; text-align: center; color: var(--fm-gold); font-size: 13px; }
+.fm-message-cta { margin: 18px 0 0; }
+.fm-cta { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 26px; border: 1px solid var(--fm-soft-gold); border-radius: 70px; background: #fff; color: var(--fm-gold); font: inherit; font-size: 15px; font-weight: 600; letter-spacing: .01em; cursor: pointer; }
+.fm-cta:hover { background: var(--fm-pale); }
+.fm-message {
+    --fm-gold: #88672c; --fm-soft-gold: #b69a5d; --fm-line: #e5d6b6; --fm-pale: #fbf8f0;
+    width: 100%; max-width: none; box-sizing: border-box; margin: 0 auto; text-align: center;
+    position: relative; display: flex; flex-direction: column;
+    min-height: 100vh; min-height: 100dvh;
+    padding: clamp(44px, 8.4vh, 82px) clamp(20px, 5.5vw, 40px) clamp(30px, 5.5vh, 52px);
+    background: #fff;
+}
+.fm-message::before { content: ''; position: absolute; inset: 6px; border: 1px solid #e5d6b6; pointer-events: none; }
+.fm-message > .fm-message-inner { position: relative; flex: 1; display: flex; flex-direction: column; max-width: 460px; width: 100%; margin: 0 auto; }
+.fm-message .fm-eyebrow { margin: 0; }
+.fm-message-title { margin: 11px 0 0; color: var(--fm-gold); font: 400 clamp(28px, 7.2vw, 38px)/1.15 var(--letter-display), Georgia, serif; letter-spacing: -.012em; }
+.fm-message-intro { margin: 13px auto 26px; max-width: 34ch; font-size: 15px; line-height: 1.6; }
+.fm-field { margin: 0 0 18px; text-align: left; }
+.fm-field label { display: block; margin-bottom: 7px; color: var(--fm-gold); font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
+.fm-field input, .fm-field textarea { width: 100%; box-sizing: border-box; padding: 13px 14px; border: 1px solid var(--fm-line); border-radius: 3px; background: var(--fm-pale); color: #2b241d; font: inherit; font-size: 15px; }
+.fm-field textarea { min-height: 132px; resize: vertical; line-height: 1.5; }
+.fm-field input:focus, .fm-field textarea:focus { border-color: var(--fm-soft-gold); background: #fff; }
+.fm-field input:focus-visible, .fm-field textarea:focus-visible { outline: 2px solid var(--fm-soft-gold); outline-offset: 2px; }
+.fm-send { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; min-width: 132px; padding: 0 30px; margin-top: 2px; border: 1px solid #9c7636; border-radius: 70px; background: #805e26; color: #fff; font: inherit; font-size: 17px; font-weight: 600; cursor: pointer; box-shadow: 0 0 0 4px #fbf5e8, 0 6px 14px #74531c44; }
+.fm-send:hover { background: #654817; }
+#message-thanks:focus { outline: none; }
+.fm-thanks-title { margin: 0 0 10px; color: var(--fm-gold); font: 400 clamp(24px, 6vw, 32px)/1.2 var(--letter-display), Georgia, serif; }
+.fm-thanks-text { margin: 0 auto; max-width: 32ch; font-size: 15px; line-height: 1.6; }
+.fm-message-spacer { min-height: 34px; }
+.fm-back { display: inline-flex; align-items: center; gap: 7px; align-self: center; margin-top: auto; padding: 10px 2px; border: 0; background: none; color: var(--fm-gold); font: inherit; font-size: 14px; cursor: pointer; text-decoration: underline; text-underline-offset: .25em; }
+.fm-screen-in { animation: fm-inside-in 380ms ease-out both; }
 @media (min-width: 600px) {
     .fm-hero { padding: 49px 50px 36px; }
     .fm-countdown { padding-top: 22px; }
@@ -118,11 +148,12 @@ body { background: var(#fff); }
 @keyframes fm-seal-off { to { opacity: 0; transform: translate(-50%, -50%) scale(.84); } }
 @keyframes fm-envelope-out { to { opacity: 0; } }
 @keyframes fm-inside-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
-@media (prefers-reduced-motion: reduce) { .fm-envelope-opening, .fm-envelope-opening .fm-flap, .fm-envelope-opening .fm-letter, .fm-envelope-opening .fm-open-control, .fm-inside { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .fm-envelope-opening, .fm-envelope-opening .fm-flap, .fm-envelope-opening .fm-letter, .fm-envelope-opening .fm-open-control, .fm-inside, .fm-screen-in { animation: none; } }
 @media (min-width: 820px) {
     main { padding: 24px 18px; }
     .fm-invite { width: 100%; margin: 0 auto; }
     .fm-envelope-cover { max-width: 790px; min-height: calc(100vh - 48px); border: 1px solid #e5d6b6; }
+    .fm-message { max-width: 790px; min-height: calc(100vh - 48px); border: 1px solid #e5d6b6; }
 }
 
 </style>
@@ -161,8 +192,26 @@ body { background: var(#fff); }
 <section class="fm-venue" aria-label="Wedding venue"><div class="letter-group">
 <header><p class="letter-group-label">The venue</p><h2 class="letter-group-heading">VIP Hall, Cairo</h2></header>
 <div class="fm-map"><a href="https://www.google.com/maps/search/?api=1&amp;query=%D9%82%D8%A7%D8%B9%D9%87+VIP&amp;query_place_id=ChIJodfNAwAVWBQRA-iZlWgwMHs" target="_blank" rel="noopener noreferrer">Open location in Google Maps</a></div></div></section>
-<footer class="fm-footer"><p class="letter-closing"><span class="fm-farewell">We look forward to the honour of your presence.</span><span class="fm-signature">With love, Fatma &amp; Mohamed</span></p></footer>
+<footer class="fm-footer"><p class="letter-closing"><span class="fm-farewell">We look forward to the honour of your presence.</span><span class="fm-signature">With love, Fatma &amp; Mohamed</span></p><p class="fm-message-cta"><button type="button" id="leave-message" class="fm-cta">Leave us a message</button></p></footer>
 </article>
+<section id="message" class="fm-message" hidden aria-label="Leave us a message">
+<div class="fm-message-inner">
+<p class="fm-eyebrow">A note for the couple</p>
+<h2 class="fm-message-title">Leave us a message</h2>
+<p class="fm-message-intro" id="message-intro">Write a few words for the couple. Your message opens in your mail app, ready to send.</p>
+<form id="message-form">
+<div class="fm-field"><label for="guest-name">Name</label><input id="guest-name" name="name" type="text" autocomplete="name" maxlength="60" required></div>
+<div class="fm-field"><label for="guest-message">Message</label><textarea id="guest-message" name="message" rows="5" maxlength="1200" required></textarea></div>
+<button type="submit" class="fm-send">Send</button>
+</form>
+<div class="fm-message-spacer" aria-hidden="true"></div>
+<div id="message-thanks" hidden role="status" tabindex="-1">
+<p class="fm-thanks-title" id="thanks-title">Thank you</p>
+<p class="fm-thanks-text">Your message is ready in your mail app. Press send there and it will reach Fatma and Mohamed.</p>
+</div>
+<button type="button" class="fm-back" id="back-to-invite"><span aria-hidden="true">←</span> Back to the invitation</button>
+</div>
+</section>
 </main><script>
 const cover = document.getElementById('closed');
 const opened = document.getElementById('inside');
@@ -188,5 +237,52 @@ button.addEventListener('click', () => {
     };
     if(matchMedia('(prefers-reduced-motion: reduce)').matches) enter();
     else window.setTimeout(enter,900);
+});
+
+const messageScreen = document.getElementById('message');
+const leaveButton = document.getElementById('leave-message');
+const backButton = document.getElementById('back-to-invite');
+const messageForm = document.getElementById('message-form');
+const nameField = document.getElementById('guest-name');
+const textField = document.getElementById('guest-message');
+const thanks = document.getElementById('message-thanks');
+const thanksTitle = document.getElementById('thanks-title');
+const messageIntro = document.getElementById('message-intro');
+let inviteScroll = 0;
+function buildMailto(name, text) {
+    const subject = 'Wedding message from ' + name;
+    const body = 'Name: ' + name + '\n\nMessage:\n' + text;
+    return 'mailto:fatmaelsawy264@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+}
+leaveButton.addEventListener('click', () => {
+    inviteScroll = window.scrollY;
+    if (!thanks.hidden) { thanks.hidden = true; messageForm.hidden = false; messageIntro.hidden = false; }
+    opened.hidden = true;
+    messageScreen.hidden = false;
+    messageScreen.classList.remove('fm-screen-in');
+    void messageScreen.offsetWidth;
+    messageScreen.classList.add('fm-screen-in');
+    window.scrollTo(0, 0);
+    nameField.focus({preventScroll: true});
+});
+backButton.addEventListener('click', () => {
+    messageScreen.hidden = true;
+    messageScreen.classList.remove('fm-screen-in');
+    opened.hidden = false;
+    window.scrollTo(0, inviteScroll);
+    leaveButton.focus({preventScroll: true});
+});
+messageForm.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const name = nameField.value.trim();
+    const text = textField.value.trim();
+    if (!name) { nameField.focus(); return; }
+    if (!text) { textField.focus(); return; }
+    window.location.href = buildMailto(name, text);
+    thanksTitle.textContent = 'Thank you, ' + name + '.';
+    messageForm.hidden = true;
+    messageIntro.hidden = true;
+    thanks.hidden = false;
+    thanks.focus({preventScroll: true});
 });
 </script></body></html>
